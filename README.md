@@ -16,7 +16,7 @@ ZetaPsyc is a privacy-first static web application offering 12 free, structured 
 - **O*NET OnLine Integration:** RIASEC results link directly to matching 3-letter, 2-letter, and individual interest theme pages on O*NET OnLine.
 - **Branded Print & PDF Reports:** Clean A4-ready print layouts with custom vector SVG charts (radar, quadrant, spectrum, bar, and gauge), tabular scores, optional ephemeral print name, and educational disclaimers.
 - **Focused Test Runner:** Switch between One-by-One (manual Next Question progression + keyboard shortcuts) and Full List views.
-- **Built-in Static Translations (7 Languages):** Switch locally between English, Español, Français, Deutsch, Português, हिन्दी, and العربية (with automatic RTL layout), including full item translations for Holland RIASEC and Perceived Stress—zero external translation calls.
+- **Built-in Static Translations (7 Languages):** Switch locally between English, Español, Français, Deutsch, Português, हिन्दी, and العربية (with automatic RTL layout), with all 12 assessments (243 items) statically translated—zero external translation calls.
 - **Strict Zero-Retention Privacy:** No backend, no accounts, no cookies, no `localStorage`, no `sessionStorage`, no analytics, and `no-referrer` policy. Closing or refreshing the browser clears everything immediately.
 
 ## Educational & Informational Disclaimer
@@ -26,7 +26,7 @@ All assessments on ZetaPsyc are provided strictly for personal reflection, infor
 ## Local Development
 
 ```bash
-npm install
+npm install --legacy-peer-deps
 npm run dev
 ```
 
