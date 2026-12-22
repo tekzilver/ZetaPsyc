@@ -1,0 +1,6 @@
+{
+  "name": "ZetaPsyc",
+  "description": "Free, privacy-first psychological self-assessments across career, personality, well-being, emotional intelligence, cognition, and values. Zero data stored. Powered by Tekzilver.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
