@@ -1,10 +1,24 @@
 import { LanguageCode } from './types';
+import { QUESTIONS_CAREER_ANCHORS } from './questionsCareerAnchors';
+import { QUESTIONS_BIG_FIVE } from './questionsBigFive';
+import { QUESTIONS_JUNGIAN } from './questionsJungian';
+import {
+  QUESTIONS_WORKPLACE_BURNOUT,
+  QUESTIONS_EMOTIONAL_INTELLIGENCE,
+} from './questionsBurnoutEq';
+import {
+  QUESTIONS_ADULT_ATTACHMENT,
+  QUESTIONS_GROWTH_MINDSET,
+} from './questionsAttachmentMindset';
+import { QUESTIONS_EXECUTIVE_FUNCTION } from './questionsExecutiveFunction';
+import { QUESTIONS_CONFLICT_RESOLUTION } from './questionsConflictResolution';
+import { QUESTIONS_PERSONAL_VALUES } from './questionsPersonalValues';
 
 /**
- * Curated static translations for flagship assessment items.
+ * Curated static translations for all 12 assessments (243 items total).
  * Key format: [language][assessmentId][questionId] = translated question text
  */
-export const QUESTION_TRANSLATIONS: Partial<
+const BASE_QUESTION_TRANSLATIONS: Partial<
   Record<LanguageCode, Record<string, Record<string, string>>>
 > = {
   es: {
@@ -284,3 +298,26 @@ export const QUESTION_TRANSLATIONS: Partial<
     },
   },
 };
+
+const EXTRA_LANGUAGES: Exclude<LanguageCode, 'en'>[] = ['es', 'fr', 'de', 'pt', 'hi', 'ar'];
+
+export const QUESTION_TRANSLATIONS: Partial<
+  Record<LanguageCode, Record<string, Record<string, string>>>
+> = Object.fromEntries(
+  EXTRA_LANGUAGES.map((lang) => [
+    lang,
+    {
+      ...BASE_QUESTION_TRANSLATIONS[lang],
+      ...(QUESTIONS_CAREER_ANCHORS[lang] ? { 'career-anchors': QUESTIONS_CAREER_ANCHORS[lang] } : {}),
+      ...(QUESTIONS_BIG_FIVE[lang] ? { 'big-five-ocean': QUESTIONS_BIG_FIVE[lang] } : {}),
+      ...(QUESTIONS_JUNGIAN[lang] ? { 'jungian-preferences': QUESTIONS_JUNGIAN[lang] } : {}),
+      ...(QUESTIONS_WORKPLACE_BURNOUT[lang] ? { 'workplace-burnout': QUESTIONS_WORKPLACE_BURNOUT[lang] } : {}),
+      ...(QUESTIONS_EMOTIONAL_INTELLIGENCE[lang] ? { 'emotional-intelligence': QUESTIONS_EMOTIONAL_INTELLIGENCE[lang] } : {}),
+      ...(QUESTIONS_ADULT_ATTACHMENT[lang] ? { 'adult-attachment': QUESTIONS_ADULT_ATTACHMENT[lang] } : {}),
+      ...(QUESTIONS_GROWTH_MINDSET[lang] ? { 'growth-mindset': QUESTIONS_GROWTH_MINDSET[lang] } : {}),
+      ...(QUESTIONS_EXECUTIVE_FUNCTION[lang] ? { 'executive-function': QUESTIONS_EXECUTIVE_FUNCTION[lang] } : {}),
+      ...(QUESTIONS_CONFLICT_RESOLUTION[lang] ? { 'conflict-resolution': QUESTIONS_CONFLICT_RESOLUTION[lang] } : {}),
+      ...(QUESTIONS_PERSONAL_VALUES[lang] ? { 'personal-values-compass': QUESTIONS_PERSONAL_VALUES[lang] } : {}),
+    },
+  ])
+) as Partial<Record<LanguageCode, Record<string, Record<string, string>>>>;
